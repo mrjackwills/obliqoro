@@ -1,5 +1,5 @@
 <template>
-	<v-row align='center' class='ma-0 pa-0' justify='space-between'>
+	<v-row class='ma-0 pa-0 align-center justify-space-between'>
 
 		<v-col
 			v-for='(item, index) in sliders_settings'

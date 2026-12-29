@@ -6,7 +6,7 @@
 		location='bottom right'
 		timeout='-1'
 	>
-		<v-row align='center' class='ma-0 pa-0' justify='center' no-gutters>
+		<v-row class='ma-0 pa-0 align-center justify-center' no-gutters>
 			<v-col v-if='icon && !loading' class='' cols='auto'>
 				<v-icon color='black' :icon />
 			</v-col>

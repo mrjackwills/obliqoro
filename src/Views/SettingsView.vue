@@ -1,11 +1,11 @@
 <template>
-	<v-row align='center' class='ma-0 pa-0 no-gutters fill-height'>
+	<v-row class='ma-0 pa-0 no-gutters fill-height align-center'>
 
-		<v-row align='center' class='ma-0 pa-0' justify='center'>
+		<v-row class='ma-0 pa-0 align-center justify-center'>
 			<v-col class='ma-0 pa-0' cols='9'>
 
-				<v-row align='center' class='ma-0 pa-0' justify='center'>
-					<v-col class='text-h4 ma-0 pa-0 text-primary' cols='auto'>
+				<v-row class='ma-0 pa-0 align-center justify-center'>
+					<v-col class='text-headline-large ma-0 pa-0 text-primary' cols='auto'>
 						Settings
 					</v-col>
 				</v-row>
@@ -17,11 +17,11 @@
 				<HR />
 
 				<!-- SWITCHES -->
-				<v-row align='center' class='ma-0 pa-0' justify='space-between'>
+				<v-row class='ma-0 pa-0 align-center justify-space-between'>
 
 					<v-col v-for='(item, index) in switches' :key='index' class='ma-0 pa-0' cols='auto'>
 
-						<v-row class='text-primary ma-0 pa-0' justify='space-between'>
+						<v-row class='text-primary ma-0 pa-0 justify-space-between'>
 
 							<v-col class='text-center ma-0 pa-0 mr-3' cols='auto'>
 								<v-switch
@@ -34,7 +34,7 @@
 							</v-col>
 
 							<v-col
-								class='ma-0 pa-0 text-left text-body-2 mt-2'
+								class='ma-0 pa-0 text-left text-body-medium mt-2'
 								:class='item.model.value ? "text-primary" : "text-offwhite"'
 								cols='auto'
 							>

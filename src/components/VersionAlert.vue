@@ -1,5 +1,5 @@
 <template>
-	<v-row align='center' class='ma-0 pa-0' justify='center'>
+	<v-row class='ma-0 pa-0 align-center justify-center'>
 		<v-chip color='primary' size='x-large' variant='flat'>
 			<v-col class='ma-0 pa-0 mr-1' cols='auto'>
 				<v-icon color='black' :icon='mdiStarShooting' />

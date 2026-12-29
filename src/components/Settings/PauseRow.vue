@@ -1,8 +1,8 @@
 <template>
-	<v-row align='center' class='ma-0 pa-0' justify='space-between'>
+	<v-row class='ma-0 pa-0 align-center justify-space-between'>
 
 		<v-col class='ma-0 pa-0 text-primary text-left' cols='5'>
-			<v-row align='center' class='ma-0 pa-0' justify='start'>
+			<v-row class='ma-0 pa-0 align-center justify-start'>
 				<template v-if='!paused'>
 					<v-col class='ma-0 pa-0 mr-2' cols='auto'>
 						<v-icon class='' :icon='mdiCoffeeOutline' />
@@ -22,7 +22,7 @@
 				rounded='sm'
 				@click='toggle_pause'
 			>
-				<v-row align='center' class='ma-0 pa-0' justify='start'>
+				<v-row class='ma-0 pa-0 align-center justify-start'>
 					<v-col class='ma-0 pa-0 mr-1' cols='auto'>
 						<v-icon class='' :icon='pauseIcon' />
 					</v-col>
@@ -34,7 +34,7 @@
 		</v-col>
 
 		<v-col class='ma-0 pa-0 text-primary' cols='5'>
-			<v-row v-if='!paused' align='center' class='ma-0 pa-0' justify='end'>
+			<v-row v-if='!paused' class='ma-0 pa-0 align-center justify-end'>
 				<v-col class='ma-0 pa-0' cols='auto'>
 					{{ sessions_before_long }}
 				</v-col>

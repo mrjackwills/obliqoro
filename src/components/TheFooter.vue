@@ -6,10 +6,10 @@
 		class='ma-0 pa-0'
 		color='transparent'
 	>
-		<v-row align='center' class='no-gutters ma-0 pa-0 ma-4' justify='space-between'>
+		<v-row class='no-gutters ma-0 pa-0 ma-4 align-center justify-space-between'>
 			<v-col class='ma-0 pa-0' cols='auto'>
-				<v-row v-if='showBuild && GitHubVersion' align='center' class='ma-0 pa-0' justify='start'>
-					<v-col class='ma-0 pa-0 text-primary text-caption' cols='auto'>
+				<v-row v-if='showBuild && GitHubVersion' class='ma-0 pa-0 align-center justify-start'>
+					<v-col class='ma-0 pa-0 text-primary text-body-small' cols='auto'>
 						latest GitHub version: {{ GitHubVersion }}
 					</v-col>
 				</v-row>
@@ -18,11 +18,10 @@
 			<v-col class='no-gutters unselectable ma-0 pa-0 cl' cols='auto'>
 
 				<v-chip
+					class='text-black'
 					color='offwhite'
-					outlined
 					pill
 					:ripple='false'
-					text-color='black'
 					variant='flat'
 				>
 					<section v-if='showBuild' class='' @click='buildInfo'>
@@ -39,12 +38,10 @@
 
 				</v-chip>
 			</v-col>
-			<v-col class='ma-0 pa-0 text-caption text-primary' cols='auto'>
+			<v-col class='ma-0 pa-0 text-body-small text-primary' cols='auto'>
 				<v-row
 					v-if='showBuild'
-					align='center'
-					class='ma-0 pa-0 cl'
-					justify='end'
+					class='ma-0 pa-0 cl align-center justify-end'
 					@click='opendb'
 				>
 					<v-col class='ma-0 pa-0' cols='auto'>
