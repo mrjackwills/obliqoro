@@ -17,7 +17,7 @@ jobs:
       matrix:
         include:
           - build: linux
-            os: ubuntu-24.04
+            os: ubuntu-latest
             target: x86_64-unknown-linux-gnu
 
           - build: windows
@@ -26,7 +26,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Install dependencies (ubuntu only)
         if: matrix.os != 'windows-latest'
@@ -52,7 +52,7 @@ jobs:
         run: cargo install tauri-cli
 
       - name: Install node dependencies
-        run: npm install
+        run: npm install --force
 
       - name: Install NASM (windows only)
         if: matrix.os == 'windows-latest'
@@ -61,7 +61,7 @@ jobs:
       - name: Build
         run: cargo tauri build
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         if: matrix.os != 'windows-latest'
         with:
           name: artifacts-linux
@@ -70,7 +70,7 @@ jobs:
             ./src-tauri/target/release/bundle/deb/**.deb
             ./src-tauri/target/release/bundle/rpm/**.rpm
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         if: matrix.os == 'windows-latest'
         with:
           name: artifacts-windows
@@ -86,7 +86,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Write release version to env
         run: |
@@ -94,13 +94,13 @@ jobs:
           echo "CURRENT_SEMVER=$CURRENT_SEMVER" >> $GITHUB_ENV
 
       - name: Download linux artifacts
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v8
         with:
           name: artifacts-linux
           path: artifacts/linux
 
       - name: Download windows artifacts
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v8
         with:
           name: artifacts-windows
           path: artifacts/windows
