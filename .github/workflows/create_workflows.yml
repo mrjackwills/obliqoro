@@ -54,6 +54,10 @@ jobs:
       - name: Install node dependencies
         run: npm install
 
+      - name: Install NASM (windows only)
+        if: matrix.os == 'windows-latest'
+        run: choco install nasm -y
+
       - name: Build
         run: cargo tauri build
 
