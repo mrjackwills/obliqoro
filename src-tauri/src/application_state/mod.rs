@@ -1,7 +1,7 @@
 use std::{collections::VecDeque, fmt::Write, path::PathBuf, sync::LazyLock, time::Instant};
 
 use async_channel::Sender;
-use auto_launch::AutoLaunch;
+use auto_launch::{AutoLaunch, LinuxLaunchMode};
 use rand::seq::IndexedRandom;
 use sqlx::SqlitePool;
 use tauri::{AppHandle, Emitter, Wry, menu::MenuItemKind};
@@ -253,6 +253,7 @@ impl ApplicationState {
             Some(AutoLaunch::new(
                 app_name.to_str().unwrap_or_default(),
                 app_path.to_str().unwrap_or_default(),
+				LinuxLaunchMode::XdgAutostart,
                 &[] as &[&str],
             ))
         })
