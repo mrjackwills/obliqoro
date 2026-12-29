@@ -23,6 +23,7 @@
 				</v-col>
 
 			</v-row>
+
 			<v-tooltip v-if='!auto_pause' activator='parent' content-class='tooltip' text='Automatically pause session if average CPU usage drops below threshold' />
 
 		</v-col>
@@ -41,6 +42,7 @@
 						<span class='mono-num'>{{ secondsToText(auto_pause_timespan_sec, true) }}</span>
 					</span>
 				</v-col>
+
 				<v-col class='ma-0 pa-0' cols='auto'>
 					<v-progress-circular
 						v-if='average_pause === 0'
@@ -51,6 +53,7 @@
 						size='10'
 						width='1'
 					/>
+
 					<span v-else class='mono-num'>
 						{{ formatPercentage(average_pause) }}%
 					</span>
@@ -68,7 +71,9 @@
 				<v-col class='ma-0 pa-0' cols='auto'>
 					{{ item.name }}
 				</v-col>
+
 				<v-spacer />
+
 				<v-col class='ma-0 pa-0' :class='{ "text-primary": auto_pause }' cols='auto'>
 					{{ item.label_value }}
 				</v-col>

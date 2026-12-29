@@ -50,9 +50,11 @@
 				<SessionBreakSliders />
 				<AutoPause :rotation />
 				<AutoResume :rotation />
+
 				<v-expand-transition>
 					<VersionAlert v-if='show_update' />
 				</v-expand-transition>
+
 				<ResetButton :save-timeout />
 			</v-col>
 		</v-row>

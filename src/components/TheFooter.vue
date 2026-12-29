@@ -31,6 +31,7 @@
 
 					<section v-else>
 						<v-icon class='mr-2 mt-n1' color='black' :icon='mdiGithub' @click='openHref' />
+
 						<span class='' @click='buildInfo'>
 							mrjackwills 2022 -
 						</span>
@@ -38,6 +39,7 @@
 
 				</v-chip>
 			</v-col>
+
 			<v-col class='ma-0 pa-0 text-body-small text-primary' cols='auto'>
 				<v-row
 					v-if='showBuild'
@@ -47,10 +49,12 @@
 					<v-col class='ma-0 pa-0' cols='auto'>
 						database location
 					</v-col>
+
 					<v-col class='ma-0 pa-0 ml-1' cols='auto'>
 						<v-icon color='primary' :icon='mdiOpenInNew' size='x-small' />
 					</v-col>
 				</v-row>
+
 				<v-tooltip activator='parent' content-class='tooltip' location='top center'>
 					open database location in file explorer
 				</v-tooltip>

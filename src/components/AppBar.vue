@@ -12,14 +12,17 @@
 							width='3rem'
 						/>
 					</v-col>
+
 					<v-col class='ma-0 pa-0' cols='auto'>
 						<span class='text-headline-large text-primary'>Obliqoro</span>
 
 					</v-col>
 				</v-row>
 			</v-col>
+
 			<v-col class='mr-3' cols='auto'>
 				<v-icon color='primary' :icon='mdiMinusThick' size='x-large' @click='minimize' />
+
 				<v-tooltip v-if='show_tooltip' activator='parent' content-class='tooltip' location='left center'>
 					close to system tray
 				</v-tooltip>

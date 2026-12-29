@@ -42,6 +42,7 @@
 				<v-col class='ma-0 pa-0' cols='auto'>
 					<span class='text-offwhite'>average from previous <span class='mono-num'>{{ secondsToText(auto_resume_timespan_sec, true) }}</span></span>
 				</v-col>
+
 				<v-col class='ma-0 pa-0' cols='auto'>
 					<v-progress-circular
 						v-if='average_resume === 0'
@@ -52,6 +53,7 @@
 						size='10'
 						width='1'
 					/>
+
 					<span v-else class='mono-num'>
 						{{ formatPercentage(average_resume) }}%
 					</span>
@@ -69,7 +71,9 @@
 				<v-col class='ma-0 pa-0' cols='auto'>
 					{{ item.name }}
 				</v-col>
+
 				<v-spacer />
+
 				<v-col class='ma-0 pa-0' :class='{"text-primary": auto_resume}' cols='auto'>
 					{{ item.label_value }}
 				</v-col>

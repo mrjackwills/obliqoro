@@ -4,12 +4,15 @@
 			<v-col class='ma-0 pa-0 mr-1' cols='auto'>
 				<v-icon color='black' :icon='mdiStarShooting' />
 			</v-col>
+
 			<v-col class=' text-black ma-0 pa-0 mr-1' cols='auto'>
 				A new version is available
 			</v-col>
+
 			<v-col class=' text-black ma-0 pa-0 mr-1' cols='auto'>
 				-
 			</v-col>
+
 			<v-col class=' text-black ma-0 pa-0 cl' cols='auto'>
 				<span @click='openHref'>visit download page</span>
 				<v-icon color='black' :icon='mdiLinkVariant ' size='x-small' />

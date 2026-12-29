@@ -7,6 +7,7 @@
 					<v-col class='ma-0 pa-0 mr-2' cols='auto'>
 						<v-icon class='' :icon='mdiCoffeeOutline' />
 					</v-col>
+
 					<v-col class='ma-0 pa-0' cols='auto'>
 						{{ next_in }}
 					</v-col>
@@ -26,6 +27,7 @@
 					<v-col class='ma-0 pa-0 mr-1' cols='auto'>
 						<v-icon class='' :icon='pauseIcon' />
 					</v-col>
+
 					<v-col class='ma-0 pa-0' cols='auto'>
 						{{ pauseText }}
 					</v-col>
@@ -38,6 +40,7 @@
 				<v-col class='ma-0 pa-0' cols='auto'>
 					{{ sessions_before_long }}
 				</v-col>
+
 				<v-col class='ma-0 pa-0 ml-2' cols='auto'>
 					<v-icon class='' :icon='mdiWeatherNight' />
 				</v-col>
