@@ -32,8 +32,7 @@
 
 		<v-col
 			v-if='auto_pause'
-			class='ma-0 pa-0 text-left mt-2'
-			:class='[!auto_pause ? "text-offwhite diss" : auto_pause ? "text-primary" : "text-offwhite"]'
+			class='ma-0 pa-0 text-left mt-2 text-primary'
 			cols='5'
 		>
 			<v-row class='ma-0 pa-0 text-body-small justify-space-between'>
