@@ -1,5 +1,5 @@
 use sqlx::{ConnectOptions, SqlitePool, sqlite::SqliteJournalMode};
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 mod models;
 
@@ -8,7 +8,7 @@ pub use models::settings::ModelSettings;
 use crate::app_error::AppError;
 /// Open Sqlite pool connection, and return
 /// `max_connections` need to be 1, [see issue](https://github.com/launchbadge/sqlx/issues/816)
-async fn get_db(path: &PathBuf) -> Result<SqlitePool, sqlx::Error> {
+async fn get_db(path: &Path) -> Result<SqlitePool, sqlx::Error> {
     let mut connect_options = sqlx::sqlite::SqliteConnectOptions::new()
         .filename(path)
         .create_if_missing(true)
@@ -40,11 +40,7 @@ async fn create_tables(db: &SqlitePool) {
 
 /// Init db connection, works if folder/files exists or not
 pub async fn init_db(data_location: &Path) -> Result<SqlitePool, AppError> {
-    let db = get_db(&PathBuf::from(format!(
-        "{}/obliqoro.db",
-        data_location.display()
-    )))
-    .await?;
+    let db = get_db(&data_location.join("obliqoro.db")).await?;
     create_tables(&db).await;
     run_migrations(&db).await;
     Ok(db)
