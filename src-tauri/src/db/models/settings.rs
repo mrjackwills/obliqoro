@@ -39,8 +39,8 @@ impl From<&FrontEndState> for ModelSettings {
     }
 }
 
-impl ModelSettings {
-    const fn default() -> Self {
+impl Default for ModelSettings {
+    fn default() -> Self {
         Self {
             auto_pause_threshold: 5,
             auto_pause_timespan_sec: 300,
@@ -55,7 +55,9 @@ impl ModelSettings {
             short_break_as_sec: ONE_MINUTE_AS_SEC,
         }
     }
+}
 
+impl ModelSettings {
     pub async fn update(sqlite: &SqlitePool, settings: &Self) -> Result<(), AppError> {
         let query = "
 UPDATE
