@@ -55,7 +55,7 @@
 					<VersionAlert v-if='show_update' />
 				</v-expand-transition>
 
-				<ResetButton :save-timeout />
+				<ResetButton />
 			</v-col>
 		</v-row>
 
@@ -63,9 +63,7 @@
 </template>
 
 <script setup lang="ts">
-import { invoke } from '@tauri-apps/api/core'
-import { snackError } from '@/services/snack'
-import { InvokeMessage } from '@/types'
+import { clear_save_state, send_state } from '@/services/settings'
 const settingStore = settingModule()
 
 const show_update = computed(() => packageinfoModule().github_version.length > 1 && packageinfoModule().version !== packageinfoModule().github_version)
@@ -94,6 +92,7 @@ onMounted(() => {
 
 onUnmounted(() => {
 	stop_rotation_interval()
+	clear_save_state()
 })
 
 // Only run rotation interval if needed
@@ -135,25 +134,10 @@ const fullscreen = computed({
 	},
 })
 
-const saveTimeout = ref(0)
-
 const current_state = computed(() => settingStore.get_current_state)
 
-async function send_state (): Promise<void> {
-	if (saveTimeout.value) {
-		clearTimeout(saveTimeout.value)
-	}
-	saveTimeout.value = window.setTimeout(async () => {
-		try {
-			await invoke(InvokeMessage.SetSettings, { value: current_state.value })
-		} catch {
-			snackError({ message: `Unable to save settings` })
-		}
-	}, 100)
-}
-
-watch(current_state, async () => {
-	await send_state()
+watch(current_state, () => {
+	send_state(current_state.value)
 })
 
 </script>

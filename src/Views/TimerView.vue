@@ -78,7 +78,7 @@
 
 <script setup lang="ts">
 import { invoke } from '@tauri-apps/api/core'
-import { snackError } from '@/services/snack'
+import { clear_save_state, send_state } from '@/services/settings'
 import { FrontEndRoutes, InvokeMessage } from '@/types'
 import { sec_to_minutes } from '@/vanillaTS/helpers'
 
@@ -107,27 +107,15 @@ const auto_resume = computed({
 	},
 })
 
-watch(auto_resume, async () => {
-	await send_state()
+watch(auto_resume, () => {
+	send_state(current_state.value)
 })
 
 const current_state = computed(() => settingStore.get_current_state)
 
-// TODO: refactor this, as it's used in the SettingsView as well
-const saveTimeout = ref(0)
-
-async function send_state (): Promise<void> {
-	if (saveTimeout.value) {
-		clearTimeout(saveTimeout.value)
-	}
-	saveTimeout.value = window.setTimeout(async () => {
-		try {
-			await invoke(InvokeMessage.SetSettings, { value: current_state.value })
-		} catch {
-			snackError({ message: `Unable to save settings` })
-		}
-	}, 100)
-}
+onUnmounted(() => {
+	clear_save_state()
+})
 
 const pauseAfterBreak = ref(false)
 
