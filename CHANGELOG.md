@@ -1,6 +1,6 @@
 ### Chores
 + .gitignore updated, [deb0d751d3bc0f5c4e17fdde78eb5a4dd82e91a4]
-+ dependencies_updated' into dev, [10e2363f389e1f24b713f1db60ecf3f4d4396ddc]
++ dependencies updated, [10e2363f389e1f24b713f1db60ecf3f4d4396ddc], [c6f80ba07c11cf92f3713231431e8290c5ad06da]
 
 ### Docs
 + comment fix, [ae878c8cd6665febdc8c7575770a64206f1346d4]
