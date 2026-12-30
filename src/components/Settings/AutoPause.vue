@@ -101,6 +101,8 @@
 <script setup lang="ts">
 import { formatPercentage, secondsToText, zeroPad } from '@/vanillaTS/helpers'
 
+defineProps<{ rotation: number }>()
+
 const cpuUsageStore = cpuUsageModule()
 const average_pause = computed(() => cpuUsageStore.average_pause)
 
@@ -151,7 +153,5 @@ const auto_pause_timespan_sec = computed({
 		settingStore.set_auto_pause_timespan_sec(b)
 	},
 })
-
-defineProps<{ rotation: number }>()
 
 </script>

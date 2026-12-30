@@ -102,6 +102,8 @@
 <script setup lang="ts">
 import { formatPercentage, secondsToText, zeroPad } from '@/vanillaTS/helpers'
 
+defineProps<{ rotation: number }>()
+
 const settingStore = settingModule()
 const cpuUsageStore = cpuUsageModule()
 
@@ -158,7 +160,5 @@ const auto_resume_timespan_sec = computed({
 watch(auto_pause, i => {
 	if (!i) auto_resume.value = false
 })
-
-defineProps<{ rotation: number }>()
 
 </script>
