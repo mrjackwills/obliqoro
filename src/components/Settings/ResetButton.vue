@@ -1,5 +1,5 @@
 <template>
-	<v-row class='ma-0 pa-0 mt-12' justify='center'>
+	<v-row class='ma-0 pa-0 mt-12 justify-center'>
 		<v-col class='ma-0 pa-0 mt-12' cols='auto'>
 			<v-btn
 				block

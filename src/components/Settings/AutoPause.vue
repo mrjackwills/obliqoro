@@ -1,8 +1,8 @@
 <template>
-	<v-row class='text-primary ma-0 pa-0' justify='space-between'>
+	<v-row class='text-primary ma-0 pa-0 justify-space-between'>
 
 		<v-col class='ma-0 pa-0' cols='auto'>
-			<v-row class='text-primary ma-0 pa-0' justify='start'>
+			<v-row class='text-primary ma-0 pa-0 justify-start'>
 
 				<v-col class='text-center ma-0 pa-0 mr-3' cols='auto'>
 					<v-switch
@@ -15,7 +15,7 @@
 				</v-col>
 
 				<v-col
-					class='ma-0 pa-0 text-left text-body-2 mt-2'
+					class='ma-0 pa-0 text-left text-body-medium mt-2'
 					:class='auto_pause ? "text-primary" : "text-offwhite"'
 					cols='auto'
 				>
@@ -23,6 +23,7 @@
 				</v-col>
 
 			</v-row>
+
 			<v-tooltip v-if='!auto_pause' activator='parent' content-class='tooltip' text='Automatically pause session if average CPU usage drops below threshold' />
 
 		</v-col>
@@ -35,12 +36,13 @@
 			:class='[!auto_pause ? "text-offwhite diss" : auto_pause ? "text-primary" : "text-offwhite"]'
 			cols='5'
 		>
-			<v-row class='ma-0 pa-0 text-caption' justify='space-between'>
+			<v-row class='ma-0 pa-0 text-body-small justify-space-between'>
 				<v-col class='ma-0 pa-0' cols='auto'>
 					<span class='text-offwhite '>average from previous
 						<span class='mono-num'>{{ secondsToText(auto_pause_timespan_sec, true) }}</span>
 					</span>
 				</v-col>
+
 				<v-col class='ma-0 pa-0' cols='auto'>
 					<v-progress-circular
 						v-if='average_pause === 0'
@@ -51,6 +53,7 @@
 						size='10'
 						width='1'
 					/>
+
 					<span v-else class='mono-num'>
 						{{ formatPercentage(average_pause) }}%
 					</span>
@@ -60,7 +63,7 @@
 
 	</v-row>
 
-	<v-row class='text-primary ma-0 pa-0 mt-n6' :class='{ "disabled-opacity": !auto_pause }' justify='space-between'>
+	<v-row class='text-primary ma-0 pa-0 mt-n6 justify-space-between' :class='{ "disabled-opacity": !auto_pause }'>
 
 		<v-col v-for='(item, index) in sliders_auto_pause' :key='index' class='ma-0 pa-0' cols='5'>
 
@@ -68,7 +71,9 @@
 				<v-col class='ma-0 pa-0' cols='auto'>
 					{{ item.name }}
 				</v-col>
+
 				<v-spacer />
+
 				<v-col class='ma-0 pa-0' :class='{ "text-primary": auto_pause }' cols='auto'>
 					{{ item.label_value }}
 				</v-col>

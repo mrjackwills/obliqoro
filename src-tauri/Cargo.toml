@@ -7,7 +7,7 @@ license = "MIT"
 homepage = "https://www.github.com/mrjackwills/obliqoro"
 repository = "https://www.github.com/mrjackwills/obliqoro"
 edition = "2024"
-rust-version = "1.89"
+rust-version = "1.98"
 keywords = ["pomodoro", "timer", "tauri", "gui", "oblique"]
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
@@ -15,8 +15,6 @@ keywords = ["pomodoro", "timer", "tauri", "gui", "oblique"]
 unsafe_code = "forbid"
 
 [lints.clippy]
-nursery = { level = "warn", priority = -1 }
-pedantic = { level = "warn", priority = -1 }
 expect_used = "warn"
 todo = "warn"
 unused_async = "warn"
@@ -29,25 +27,25 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 async-channel = "2.5"
-auto-launch = "0.5"
+auto-launch = "0.6"
 dunce = "1.0"
 open = "5.3"
-rand = "0.9"
-reqwest = { version = "0.12", default-features = false, features = [
+rand = "0.10"
+reqwest = { version = "0.13", default-features = false, features = [
         "brotli",
         "gzip",
         "json",
-        "rustls-tls-native-roots",
+        "default-tls",
 ] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
-sqlx = { version = "0.8", default-features = false, features = [ "runtime-tokio", "sqlite", "macros", "time"] }
-sysinfo = { version = "0.37", default-features = false, features = ["system"] }
-tauri = { version = "2.9", features = [ "native-tls-vendored", "image-png", "tray-icon"] }
-tauri-plugin-shell = "2.3"
-tauri-plugin-single-instance = { version = "2.3" }
+sqlx = { version = "0.9", default-features = false, features = [ "runtime-tokio", "sqlite", "macros", "time"] }
+sysinfo = { version = "0.40", default-features = false, features = ["system"] }
+tauri = { version = "2.13", features = [ "native-tls-vendored", "image-png", "tray-icon"] }
+tauri-plugin-shell = "2.6"
+tauri-plugin-single-instance = { version = "2.5" }
 thiserror = "2.0"
-tokio = { version = "1.48", features = ["full"] }
+tokio = { version = "1.55", features = ["full"] }
 tracing = "0.1"
 tracing-appender = "0.2"
 tracing-subscriber = { version="0.3", features = ["json"] }

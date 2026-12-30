@@ -1,5 +1,5 @@
 <template>
-	<v-row align='center' class='ma-0 pa-0 fill-height' justify='center'>
+	<v-row class='ma-0 pa-0 fill-height align-center justify-center'>
 
 		<v-col v-if='interval > 0' class='ma-0 pa-0' cols='auto'>
 			<v-progress-circular
@@ -12,24 +12,24 @@
 
 				<v-container class='page-width pa-0 ma-0'>
 
-					<v-row align='center' class='mt-12' justify='center'>
+					<v-row class='mt-12 align-center justify-center'>
 						<v-col class='text-primary text-center ma-0 pa-0' :class='text_size' cols='11'>
 							{{ strategy }}
 						</v-col>
 
-						<v-col class='text-center text-subtitle-1 mono-num text-primary' cols='11'>
+						<v-col class='text-center text-body-large mono-num text-primary' cols='11'>
 							{{ sec_to_minutes(interval) }}
 						</v-col>
 
 					</v-row>
 
-					<v-row align='center' class='mt-6 ma-0 pa-0' justify='center'>
+					<v-row class='mt-6 ma-0 pa-0 align-center justify-center'>
 						<v-col class='ma-0 pa-0' cols='11'>
 
-							<v-row align='center' class='ma-0 pa-0' justify='space-evenly'>
+							<v-row class='ma-0 pa-0 align-center justify-space-evenly'>
 
 								<v-col
-									class='text-center text-subtitle-2 text-primary ma-0 pa-0'
+									class='text-center text-title-small text-primary ma-0 pa-0'
 									:class='pauseAfterBreak ? "text-primary" : "text-offwhite"'
 									cols='auto'
 								>
@@ -46,7 +46,7 @@
 								</v-col>
 
 								<v-col
-									class='text-center text-subtitle-2 text-primary ma-0 pa-0'
+									class='text-center text-title-small text-primary ma-0 pa-0'
 									:class='[{ "disabled-opacity": resume_disabled }, auto_resume ? "text-primary" : "text-offwhite"]'
 									cols='auto'
 								>
@@ -93,7 +93,7 @@ const strategy = computed(() => store.strategy)
 
 const circle_size = computed(() => settingModule().fullscreen ? '1000' : '800')
 
-const text_size = computed(() => settingModule().fullscreen ? 'text-h3' : 'text-h4')
+const text_size = computed(() => settingModule().fullscreen ? 'text-display-medium' : 'text-headline-large')
 
 const resume_disabled = computed(() => !(settingStore.auto_pause && pauseAfterBreak.value))
 

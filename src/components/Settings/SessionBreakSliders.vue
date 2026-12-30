@@ -1,5 +1,5 @@
 <template>
-	<v-row align='center' class='ma-0 pa-0' justify='space-between'>
+	<v-row class='ma-0 pa-0 align-center justify-space-between'>
 
 		<v-col
 			v-for='(item, index) in sliders_settings'
@@ -13,7 +13,9 @@
 				<v-col class='text-offwhite ma-0 pa-0' cols='auto'>
 					{{ item.name }}
 				</v-col>
+
 				<v-spacer />
+
 				<v-col class='ma-0 pa-0' cols='auto'>
 					{{ item.label_value }}
 				</v-col>
@@ -33,6 +35,7 @@
 						:thumb-size='10'
 						:track-size='2'
 					/>
+
 					<ResumeTooltip :paused />
 				</v-col>
 			</v-row>

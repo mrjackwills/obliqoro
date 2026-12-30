@@ -245,6 +245,7 @@ impl ApplicationState {
         &self.app_handle
     }
 
+    #[cfg(not(windows))]
     /// Attempt to get an AutoLaunch using name and path
     fn get_auto_launch() -> Option<AutoLaunch> {
         tauri::utils::platform::current_exe().map_or(None, |app_exe| {
@@ -253,6 +254,22 @@ impl ApplicationState {
             Some(AutoLaunch::new(
                 app_name.to_str().unwrap_or_default(),
                 app_path.to_str().unwrap_or_default(),
+                auto_launch::LinuxLaunchMode::XdgAutostart,
+                &[] as &[&str],
+            ))
+        })
+    }
+
+    #[cfg(windows)]
+    /// Attempt to get an AutoLaunch using name and path
+    fn get_auto_launch() -> Option<AutoLaunch> {
+        tauri::utils::platform::current_exe().map_or(None, |app_exe| {
+            let app_path = dunce::canonicalize(app_exe).unwrap_or_default();
+            let app_name = app_path.file_stem().unwrap_or_default().to_os_string();
+            Some(AutoLaunch::new(
+                app_name.to_str().unwrap_or_default(),
+                app_path.to_str().unwrap_or_default(),
+                auto_launch::WindowsEnableMode::CurrentUser,
                 &[] as &[&str],
             ))
         })

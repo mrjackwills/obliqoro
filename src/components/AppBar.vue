@@ -1,26 +1,28 @@
 <template>
-	<v-app-bar app class='elevation-0' color='transparent'>
-		<v-row align='center' justify='space-between'>
+	<v-app-bar class='elevation-0' color='transparent'>
+		<v-row class='align-center justify-space-between'>
 
 			<v-col class='ml-3' cols='auto'>
-				<v-row align='center' justify='start'>
+				<v-row class='align-center justify-start'>
 					<v-col class='' cols='auto'>
 						<v-img
 							class=''
-							contain
 							:eager='true'
 							src='@/assets/logo_transparent.svg'
 							width='3rem'
 						/>
 					</v-col>
+
 					<v-col class='ma-0 pa-0' cols='auto'>
-						<span class='text-h4 text-primary'>Obliqoro</span>
+						<span class='text-headline-large text-primary'>Obliqoro</span>
 
 					</v-col>
 				</v-row>
 			</v-col>
+
 			<v-col class='mr-3' cols='auto'>
 				<v-icon color='primary' :icon='mdiMinusThick' size='x-large' @click='minimize' />
+
 				<v-tooltip v-if='show_tooltip' activator='parent' content-class='tooltip' location='left center'>
 					close to system tray
 				</v-tooltip>
