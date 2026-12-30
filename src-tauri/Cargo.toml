@@ -6,7 +6,7 @@ authors = ["Jack Wills <email@mrjackwills.com>"]
 license = "MIT"
 repository = "https://www.github.com/mrjackwills/obliqoro"
 edition = "2024"
-rust-version = "1.98"
+rust-version = "1.99"
 keywords = ["pomodoro", "timer", "tauri", "gui", "oblique"]
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
@@ -28,7 +28,7 @@ tauri-build = { version = "2", features = [] }
 async-channel = "2.5"
 auto-launch = "0.6"
 dunce = "1.0"
-open = "5.3"
+open = "5.4"
 rand = "0.10"
 reqwest = { version = "0.13", default-features = false, features = [
         "brotli",
