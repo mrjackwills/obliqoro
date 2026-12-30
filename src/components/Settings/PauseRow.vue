@@ -2,16 +2,14 @@
 	<v-row class='ma-0 pa-0 align-center justify-space-between'>
 
 		<v-col class='ma-0 pa-0 text-primary text-left' cols='5'>
-			<v-row class='ma-0 pa-0 align-center justify-start'>
-				<template v-if='!paused'>
-					<v-col class='ma-0 pa-0 mr-2' cols='auto'>
-						<v-icon class='' :icon='mdiCoffeeOutline' />
-					</v-col>
+			<v-row class='ma-0 pa-0 align-center justify-start' :class='{"disabled-opacity":paused}'>
+				<v-col class='ma-0 pa-0 mr-2' cols='auto'>
+					<v-icon class='' :icon='mdiCoffeeOutline' />
+				</v-col>
 
-					<v-col class='ma-0 pa-0' cols='auto'>
-						{{ next_in }}
-					</v-col>
-				</template>
+				<v-col class='ma-0 pa-0' cols='auto'>
+					{{ next_in }}
+				</v-col>
 			</v-row>
 		</v-col>
 
@@ -36,7 +34,7 @@
 		</v-col>
 
 		<v-col class='ma-0 pa-0 text-primary' cols='5'>
-			<v-row v-if='!paused' class='ma-0 pa-0 align-center justify-end'>
+			<v-row class='ma-0 pa-0 align-center justify-end' :class='{"disabled-opacity":paused}'>
 				<v-col class='ma-0 pa-0' cols='auto'>
 					{{ sessions_before_long }}
 				</v-col>
