@@ -65,9 +65,3 @@ onBeforeMount(async () => {
 })
 
 </script>
-
-<style>
-#obliqoro {
-	overflow: hidden !important;
-}
-</style>

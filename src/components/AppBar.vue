@@ -48,9 +48,3 @@ async function minimize (): Promise<void> {
 }
 
 </script>
-
-<style>
-#obliqoro {
-	overflow: hidden !important;
-}
-</style>
