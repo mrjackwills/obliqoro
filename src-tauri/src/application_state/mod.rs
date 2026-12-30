@@ -85,6 +85,14 @@ impl Timer {
             Self::Paused(_) => Self::Paused((std::time::Instant::now(), std::time::Instant::now())),
         }
     }
+    /// Elapsed seconds, frozen at the pause moment while paused
+    fn elapsed_sec(self) -> u16 {
+        let dur = match self {
+            Self::Paused((original, paused)) => paused.duration_since(original),
+            Self::Work(original) => std::time::Instant::now().duration_since(original),
+        };
+        u16::try_from(dur.as_secs()).unwrap_or_default()
+    }
 }
 
 impl From<&ApplicationState> for FrontEndState {
@@ -282,13 +290,7 @@ impl ApplicationState {
 
     /// Return, in seconds, the current amount left of the onoing work - or break - session
     pub fn get_current_timer_left(&self) -> u16 {
-        let taken_since = match self.timer {
-            Timer::Paused(_) => 0,
-            Timer::Work(timer) => {
-                u16::try_from(std::time::Instant::now().duration_since(timer).as_secs())
-                    .unwrap_or_default()
-            }
-        };
+        let taken_since = self.timer.elapsed_sec();
         match self.session_status {
             SessionStatus::Break(break_type) => match break_type {
                 BreakVariant::Short => self.settings.short_break_as_sec.saturating_sub(taken_since),
@@ -591,5 +593,21 @@ impl ApplicationState {
             self.start_time = std::time::Instant::now();
             check_version::fetch_updates(self.sx.clone());
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Timer;
+    use std::time::{Duration, Instant};
+
+    #[test]
+    fn paused_timer_elapsed_does_not_grow() {
+        let original = Instant::now();
+        let paused = original + Duration::from_secs(30);
+        let timer = Timer::Paused((original, paused));
+        assert_eq!(timer.elapsed_sec(), 30);
+        std::thread::sleep(Duration::from_millis(20));
+        assert_eq!(timer.elapsed_sec(), 30);
     }
 }
