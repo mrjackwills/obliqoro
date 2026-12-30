@@ -18,7 +18,7 @@
 
 				<v-col
 					class='ma-0 pa-0 text-left text-body-medium mt-2'
-					:class='[!auto_pause? "text-offwhite diss" : auto_resume ? "text-primary" : "text-offwhite"]'
+					:class='[!auto_pause? "text-offwhite disabled-opacity" : auto_resume ? "text-primary" : "text-offwhite"]'
 					cols='auto'
 				>
 					auto-resume
@@ -35,7 +35,7 @@
 		<v-col
 			v-if='auto_resume && auto_pause'
 			class='ma-0 pa-0 text-left mt-2'
-			:class='[!auto_pause? "text-offwhite diss" : auto_resume ? "text-primary" : "text-offwhite"]'
+			:class='[!auto_pause? "text-offwhite disabled-opacity" : auto_resume ? "text-primary" : "text-offwhite"]'
 			cols='5'
 		>
 			<v-row class='ma-0 pa-0 text-body-small justify-space-between'>
@@ -162,9 +162,3 @@ watch(auto_pause, i => {
 defineProps<{ rotation: number }>()
 
 </script>
-
-<style>
-	.diss {
-		opacity:  0.38
-	}
-</style>
