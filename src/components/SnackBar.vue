@@ -72,10 +72,12 @@ function closeSnackbar (): void {
 }
 
 watch(visible, i => {
-	if (i && snackTimeout) {
+	clearTimeout(timeout.value)
+	timeout.value = 0
+	if (i && snackTimeout.value) {
 		timeout.value = window.setTimeout(() => {
 			closeSnackbar()
 		}, snackTimeout.value)
 	}
-})
+}, { flush: 'sync' })
 </script>
