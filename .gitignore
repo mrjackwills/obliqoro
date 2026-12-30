@@ -9,6 +9,8 @@ lerna-debug.log*
 
 todo.*.md
 
+todo/*
+
 node_modules
 dist
 dist-ssr
