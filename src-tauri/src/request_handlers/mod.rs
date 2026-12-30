@@ -44,7 +44,7 @@ pub async fn pause_after_break(sx: TauriState<'_>, pause: bool) -> Result<(), ()
     Ok(())
 }
 
-/// Request to set the full screen setting to the given boolean value
+/// Open a location in the system file manager or browser, or the data folder when no location is given
 #[tauri::command]
 pub async fn open_location(sx: TauriState<'_>, location: Option<String>) -> Result<(), ()> {
     _ = tokio::try_join!(
@@ -61,7 +61,7 @@ pub async fn set_settings(sx: TauriState<'_>, value: FrontEndState) -> Result<()
     Ok(())
 }
 
-/// Request to minimize the application window
+/// Toggle the visibility of the application window
 #[tauri::command]
 pub async fn minimize(sx: TauriState<'_>) -> Result<(), ()> {
     sx.send(MsgI::Window(MsgWV::Toggle)).await.ok();
