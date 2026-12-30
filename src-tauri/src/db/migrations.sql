@@ -82,7 +82,7 @@ SET auto_resume_threshold = (
 WHERE (SELECT has_auto_resume_threshold FROM temp_column_check) = 1;
 
 UPDATE settings
-SET auto_resume_threshold = 0
+SET auto_resume_threshold = 5
 WHERE (SELECT has_auto_resume_threshold FROM temp_column_check) = 0;
 
 -- Update for auto_resume_timespan_sec
@@ -94,7 +94,7 @@ SET auto_resume_timespan_sec = (
 WHERE (SELECT has_auto_resume_timespan_sec FROM temp_column_check) = 1;
 
 UPDATE settings
-SET auto_resume_timespan_sec = 0
+SET auto_resume_timespan_sec = 300
 WHERE (SELECT has_auto_resume_timespan_sec FROM temp_column_check) = 0;
 
 -- Update for auto_pause
@@ -118,7 +118,7 @@ SET auto_pause_threshold = (
 WHERE (SELECT has_auto_pause_threshold FROM temp_column_check) = 1;
 
 UPDATE settings
-SET auto_pause_threshold = 0
+SET auto_pause_threshold = 5
 WHERE (SELECT has_auto_pause_threshold FROM temp_column_check) = 0;
 
 -- Update for auto_pause_timespan_sec
@@ -130,7 +130,7 @@ SET auto_pause_timespan_sec = (
 WHERE (SELECT has_auto_pause_timespan_sec FROM temp_column_check) = 1;
 
 UPDATE settings
-SET auto_pause_timespan_sec = 0
+SET auto_pause_timespan_sec = 300
 WHERE (SELECT has_auto_pause_timespan_sec FROM temp_column_check) = 0;
 
 DROP TABLE temp_column_check;
