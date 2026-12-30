@@ -7,6 +7,16 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+todo.*.md
+todo/*
+
+.eslintrc-auto-import.json
+components.d.ts
+src/auto-imports.d.ts
+tsconfig.node.tsbuildinfo
+tsconfig.tsbuildinfo
+
+
 node_modules
 dist
 dist-ssr

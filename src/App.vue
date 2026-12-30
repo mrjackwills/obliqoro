@@ -10,8 +10,8 @@
 </template>
 
 <script setup lang="ts">
-import type { Event } from '@tauri-apps/api/event'
 import type { BuildInfo, CpuMeasure, FrontEndState, ShowTimer } from '@/types'
+import type { Event } from '@tauri-apps/api/event'
 import { invoke } from '@tauri-apps/api/core'
 import { listen } from '@tauri-apps/api/event'
 import { useRouter } from 'vue-router'
@@ -65,9 +65,3 @@ onBeforeMount(async () => {
 })
 
 </script>
-
-<style>
-#obliqoro {
-	overflow: hidden !important;
-}
-</style>

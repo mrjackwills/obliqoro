@@ -142,10 +142,8 @@ impl MessageHandler {
                 println!("tmp_rx err");
                 std::process::exit(1)
             };
-            if !std::fs::exists(&data_location).unwrap_or_default()
-                && std::fs::create_dir(&data_location).is_err()
-            {
-                println!("data_location err");
+            if let Err(e) = std::fs::create_dir_all(&data_location) {
+                println!("data_location err: {e}");
                 std::process::exit(1)
             }
             if setup_tracing(&data_location).is_err() {

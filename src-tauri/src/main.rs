@@ -74,10 +74,8 @@ async fn main() -> Result<(), ()> {
                 api.prevent_close();
                 sx2.send_blocking(MsgI::Window(MsgWV::Hide)).ok();
             }
-            tauri::WindowEvent::Moved(val) => {
-                if val.x <= -32000 && val.y <= -32000 {
-                    sx2.send_blocking(MsgI::Window(MsgWV::Minimize)).ok();
-                }
+            tauri::WindowEvent::Moved(val) if val.x <= -32000 && val.y <= -32000 => {
+                sx2.send_blocking(MsgI::Window(MsgWV::Minimize)).ok();
             }
             _ => (),
         })

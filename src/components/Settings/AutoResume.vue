@@ -1,9 +1,9 @@
 <template>
 
-	<v-row class='text-primary ma-0 pa-0 mt-n6' justify='start'>
+	<v-row class='text-primary ma-0 pa-0 mt-n6 justify-start'>
 
 		<v-col class='ma-0 pa-0' cols='auto'>
-			<v-row class='text-primary ma-0 pa-0' justify='start'>
+			<v-row class='text-primary ma-0 pa-0 justify-start'>
 
 				<v-col class='text-center ma-0 pa-0 mr-3' cols='auto'>
 					<v-switch
@@ -17,8 +17,8 @@
 				</v-col>
 
 				<v-col
-					class='ma-0 pa-0 text-left text-body-2 mt-2'
-					:class='[!auto_pause? "text-offwhite diss" : auto_resume ? "text-primary" : "text-offwhite"]'
+					class='ma-0 pa-0 text-left text-body-medium mt-2'
+					:class='[!auto_pause? "text-offwhite disabled-opacity" : auto_resume ? "text-primary" : "text-offwhite"]'
 					cols='auto'
 				>
 					auto-resume
@@ -35,13 +35,14 @@
 		<v-col
 			v-if='auto_resume && auto_pause'
 			class='ma-0 pa-0 text-left mt-2'
-			:class='[!auto_pause? "text-offwhite diss" : auto_resume ? "text-primary" : "text-offwhite"]'
+			:class='[!auto_pause? "text-offwhite disabled-opacity" : auto_resume ? "text-primary" : "text-offwhite"]'
 			cols='5'
 		>
-			<v-row class='ma-0 pa-0 text-caption' justify='space-between'>
+			<v-row class='ma-0 pa-0 text-body-small justify-space-between'>
 				<v-col class='ma-0 pa-0' cols='auto'>
 					<span class='text-offwhite'>average from previous <span class='mono-num'>{{ secondsToText(auto_resume_timespan_sec, true) }}</span></span>
 				</v-col>
+
 				<v-col class='ma-0 pa-0' cols='auto'>
 					<v-progress-circular
 						v-if='average_resume === 0'
@@ -52,6 +53,7 @@
 						size='10'
 						width='1'
 					/>
+
 					<span v-else class='mono-num'>
 						{{ formatPercentage(average_resume) }}%
 					</span>
@@ -61,7 +63,7 @@
 
 	</v-row>
 
-	<v-row class='text-primary ma-0 pa-0 mt-n6' :class='{"disabled-opacity":!auto_resume}' justify='space-between'>
+	<v-row class='text-primary ma-0 pa-0 mt-n6 justify-space-between' :class='{"disabled-opacity":!auto_resume}'>
 
 		<v-col v-for='(item, index) in sliders_auto_resume' :key='index' class='ma-0 pa-0' cols='5'>
 
@@ -69,7 +71,9 @@
 				<v-col class='ma-0 pa-0' cols='auto'>
 					{{ item.name }}
 				</v-col>
+
 				<v-spacer />
+
 				<v-col class='ma-0 pa-0' :class='{"text-primary": auto_resume}' cols='auto'>
 					{{ item.label_value }}
 				</v-col>
@@ -97,6 +101,8 @@
 
 <script setup lang="ts">
 import { formatPercentage, secondsToText, zeroPad } from '@/vanillaTS/helpers'
+
+defineProps<{ rotation: number }>()
 
 const settingStore = settingModule()
 const cpuUsageStore = cpuUsageModule()
@@ -155,12 +161,4 @@ watch(auto_pause, i => {
 	if (!i) auto_resume.value = false
 })
 
-defineProps<{ rotation: number }>()
-
 </script>
-
-<style>
-	.diss {
-		opacity:  0.38
-	}
-</style>

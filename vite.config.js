@@ -1,19 +1,19 @@
-import { defineConfig } from 'vite';
+import { fileURLToPath, URL } from 'node:url';
 import vue from '@vitejs/plugin-vue';
-import vuetify, { transformAssetUrls } from 'vite-plugin-vuetify';
 import AutoImport from 'unplugin-auto-import/vite';
 import Components from 'unplugin-vue-components/vite';
-import { fileURLToPath, URL } from 'node:url';
+import { defineConfig } from 'vite';
+import vuetify, { transformAssetUrls } from 'vite-plugin-vuetify';
 export default defineConfig({
     // prevent vite from obscuring rust errors
     clearScreen: false,
     // Tauri expects a fixed port, fail if that port is not available
     server: {
         strictPort: true,
-        port: 9000
+        port: 9000,
     },
     plugins: [
-        vue({ template: { transformAssetUrls: transformAssetUrls } }),
+        vue({ template: { transformAssetUrls } }),
         vuetify({ autoImport: true }),
         Components(),
         AutoImport({
@@ -21,25 +21,25 @@ export default defineConfig({
                 /\.[tj]sx?$/,
                 /\.vue$/,
                 /\.vue\?vue/,
-                /\.md$/
+                /\.md$/,
             ],
             imports: [
                 'vue',
-                'vue-router'
+                'vue-router',
             ],
             dts: 'src/auto-imports.d.ts',
             eslintrc: { enabled: true },
             dirs: ['src/store'],
-            vueTemplate: false
-        })
+            vueTemplate: false,
+        }),
     ],
     define: {
         'process.env': {},
-        'import.meta.env.BUILD_DATE': Date.now()
+        'import.meta.env.BUILD_DATE': Date.now(),
     },
     resolve: {
-        alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
-        extensions: ['.js', '.json', '.jsx', '.mjs', '.ts', '.tsx', '.vue']
+        alias: { '@': fileURLToPath(new URL('src', import.meta.url)) },
+        extensions: ['.js', '.json', '.jsx', '.mjs', '.ts', '.tsx', '.vue'],
     },
     /*
      * to make use of `TAURI_PLATFORM`, `TAURI_ARCH`, `TAURI_FAMILY`,
@@ -51,8 +51,8 @@ export default defineConfig({
         // Tauri supports es2021
         target: ['es2021', 'chrome100', 'safari13'],
         // don't minify for debug builds
-        minify: !process.env.TAURI_DEBUG ? 'esbuild' : false,
+        minify: !process.env.TAURI_DEBUG,
         // produce sourcemaps for debug builds
-        sourcemap: !!process.env.TAURI_DEBUG
-    }
+        sourcemap: !!process.env.TAURI_DEBUG,
+    },
 });

@@ -77,7 +77,6 @@ git clone https://www.github.com/mrjackwills/obliqoro.git
 
 npm install
 cd src-tauri
-cargo install
 cargo install tauri-cli
 
 ```

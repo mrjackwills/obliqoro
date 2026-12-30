@@ -27,7 +27,7 @@ impl MenuManipulation {
         state.send(MsgI::ToFrontEnd(MsgFE::NextBreak)).await;
     }
 
-    /// Update the systemtray `Puased/Resume` item
+    /// Update the system tray `Pause/Resume` item and disable the items that a pause blocks
     pub fn update_pause(state: &ApplicationState, paused: bool) {
         let title = if paused {
             "Resume"

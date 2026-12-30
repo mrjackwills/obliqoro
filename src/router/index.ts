@@ -16,6 +16,10 @@ const router = createRouter({
 			name: FrontEndNames.Timer,
 			component: Timer,
 		},
+		{
+			path: '/:pathMatch(.*)*',
+			redirect: FrontEndRoutes.Settings,
+		},
 	],
 
 })

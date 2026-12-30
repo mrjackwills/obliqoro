@@ -12,12 +12,12 @@ use tauri::{
     tray::TrayIconEvent,
 };
 
-/// Load the Oblique Stratergies into a Lazylock vec
+/// The tray icon shown while the timer is paused
 #[allow(clippy::unwrap_used)]
 static ICON_PAUSE: LazyLock<Image> =
     LazyLock::new(|| Image::from_bytes(include_bytes!("../../icons/icon_paused.png")).unwrap());
 
-/// Load the Oblique Stratergies into a Lazylock vec
+/// The tray icon shown while the timer runs
 #[allow(clippy::unwrap_used)]
 static ICON_RUNNING: LazyLock<Image> =
     LazyLock::new(|| Image::from_bytes(include_bytes!("../../icons/icon.png")).unwrap());

@@ -22,6 +22,7 @@ html {
 }
 
 #obliqoro {
+	overflow: hidden !important;
 	background: rgb(2, 0, 36);
 	background: linear-gradient(0deg, rgba(0, 0, 0, 1) 0%, rgba(79, 0, 145, 1) 100%);
 }
@@ -52,4 +53,25 @@ html {
 
 .disabled-opacity {
 	opacity: 0.38;
+}
+
+/* Vuetify 4 grid legacy mode: keep the v3 negative-margin and column-padding spacing */
+@layer vuetify-overrides {
+	.v-row {
+		gap: unset;
+		margin: calc(var(--v-col-gap-y) * -.5) calc(var(--v-col-gap-x) * -.5);
+	}
+
+	.v-row + .v-row {
+		margin-top: calc(var(--v-col-gap-y) * .5);
+	}
+
+	.v-col {
+		padding: calc(var(--v-col-gap-y) * .5) calc(var(--v-col-gap-x) * .5);
+		flex-basis: var(--v-col-is-size, calc(100% * var(--v-col-size) / var(--v-col-size-columns))) var(--v-col-is-auto, auto) var(--v-col-is-grow, 0);
+	}
+
+	.v-col:where([class*='v-col--offset-']) {
+		margin-inline-start: calc(100% * var(--v-col-offset) / var(--v-col-size-columns));
+	}
 }
