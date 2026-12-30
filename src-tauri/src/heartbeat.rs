@@ -3,7 +3,6 @@ use async_channel::Sender;
 use crate::message_handler::MsgI;
 
 async fn heartbeat_loop(sx: Sender<MsgI>) {
-    // TODO fix me
     if let Ok(mut sys) = sysinfo::System::new() {
         let mut loop_instant = std::time::Instant::now();
         let mut cpu_instant = std::time::Instant::now();
