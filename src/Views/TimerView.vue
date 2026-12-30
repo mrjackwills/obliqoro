@@ -87,7 +87,7 @@ const settingStore = settingModule()
 const store = intervalModule()
 const interval = computed(() => store.interval)
 
-const circ_value = computed(() => store.interval * (100 / store.original_interval))
+const circ_value = computed(() => store.original_interval > 0 ? store.interval * (100 / store.original_interval) : 0)
 
 const strategy = computed(() => store.strategy)
 
